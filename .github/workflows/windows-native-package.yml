@@ -217,6 +217,9 @@ jobs:
         if: steps.channels.outputs.nightly == 'true'
         shell: pwsh
         run: |
+          if (Test-Path packaging/desktop/target/input) {
+              Remove-Item -Recurse -Force packaging/desktop/target/input
+          }
           $mavenArgs = $env:MAVEN_ARGS -split " "
           & .\mvnw.cmd @mavenArgs -DskipTests "-Dfrostguard.pull-request-build=true" `
               "-Pwindows-app-image,windows-nightly" package
